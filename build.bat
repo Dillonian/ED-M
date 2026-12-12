@@ -13,7 +13,7 @@ if errorlevel 1 (
 
 echo Installing build requirements...
 python -m pip install --upgrade pip
-python -m pip install customtkinter "pynput>=1.8.0" pyinstaller
+python -m pip install customtkinter pillow "pynput>=1.8.0" pyinstaller
 if errorlevel 1 goto :fail
 
 echo Building ED-M.exe...

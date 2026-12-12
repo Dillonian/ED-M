@@ -1,7 +1,7 @@
 """
 ED-M  -  Elemental Dungeons Macro
 
-Run from source:  pip install customtkinter "pynput>=1.8.0"  then  python ED-M.py
+Run from source:  pip install customtkinter pillow "pynput>=1.8.0"  then  python ED-M.py
 Build an .exe:    double-click build.bat
 Profiles are saved per user in %APPDATA%/ED-M/profiles.json
 """
@@ -27,11 +27,12 @@ except ImportError as _err:  # readable message instead of a console that vanish
     from tkinter import messagebox as _mb
     _root = _tk.Tk()
     _root.withdraw()
-    _mb.showerror(
-        "ED-M - missing package",
-        f"{_err}\n\nInstall the requirements, then start ED-M again:\n\n"
-        'pip install customtkinter "pynput>=1.8.0"',
-    )
+    if getattr(sys, "frozen", False):
+        _msg = f"{_err}\n\nThis build is missing a bundled component. Please download the latest release again."
+    else:
+        _msg = (f"{_err}\n\nInstall the requirements, then start ED-M again:\n\n"
+                'pip install customtkinter pillow "pynput>=1.8.0"')
+    _mb.showerror("ED-M - missing package", _msg)
     sys.exit(1)
 
 # ───────────────────────────── paths & defaults ─────────────────────────────
